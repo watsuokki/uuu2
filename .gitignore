@@ -1,0 +1,13 @@
+# Дев-инструменты превью (PHP-WASM)
+.tools/
+tools/node_modules/
+
+# Данные SQLite и сессии (создаются в рантайме)
+storage/*.sqlite
+storage/*.sqlite-*
+storage/sessions/
+storage/.gitkeep.cache
+
+# Логи и системный мусор
+*.log
+.DS_Store

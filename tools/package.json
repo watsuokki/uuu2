@@ -1,0 +1,12 @@
+{
+  "name": "hotel-olimp1-dev-server",
+  "private": true,
+  "type": "module",
+  "description": "Локальный мост: HTTP → PHP 8.3 (WASM) для превью сайта гостиницы",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@php-wasm/node": "3.1.72"
+  }
+}
