@@ -1,27 +1,27 @@
 <?php
-// Подключение к БД OLIMP_1 (OpenServer / OSPanel)
-// Пробуем стандартные варианты: localhost/127.0.0.1, пароль '' или 'root'
+// ===== НАСТРОЙКИ ПОДКЛЮЧЕНИЯ — меняй только здесь =====
+$DB_HOST = '127.0.0.1'; // попробуй 'localhost', если не заработает
+$DB_USER = 'root';
+$DB_PASS = '';          // если не работает — впиши 'root'
+$DB_PORT = 3306;        // порт MySQL из настроек OSPanel (бывает 3306 или 3307)
+$DB_NAME = 'OLIMP_1';
+// ======================================================
+
 mysqli_report(MYSQLI_REPORT_OFF);
-$variants = [
-  ['localhost', 'root', ''],
-  ['127.0.0.1', 'root', ''],
-  ['localhost', 'root', 'root'],
-  ['127.0.0.1', 'root', 'root'],
-];
-$conn = null; $err = '';
-foreach ($variants as $v) {
-  $c = @new mysqli($v[0], $v[1], $v[2], 'OLIMP_1');
-  if ($c->connect_errno == 0) { $conn = $c; break; }
-  $err = $c->connect_error;
+$conn = @new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME, $DB_PORT);
+
+// Если не подключилось — пробуем другие пароли и порты автоматически
+if ($conn->connect_errno) {
+  foreach (['', 'root', 'mysql'] as $p) {
+    foreach ([3306, 3307, 3308] as $port) {
+      $c = @new mysqli($DB_HOST, $DB_USER, $p, $DB_NAME, $port);
+      if ($c->connect_errno == 0) { $conn = $c; $DB_PASS = $p; $DB_PORT = $port; break 2; }
+    }
+  }
 }
-if (!$conn) die("<h3>Нет подключения к MySQL</h3>
-<p>Ошибка: $err</p>
-<p>Проверь по порядку:<br>
-1. OSPanel запущен, значок <b>зелёный</b> (если красный — нажми Запустить)<br>
-2. В OSPanel включён модуль <b>MySQL / MariaDB</b> (галочка, статус «запущен»)<br>
-3. Открой <b>PhpMyAdmin</b> — если не открывается, значит MySQL не запущен<br>
-4. В PhpMyAdmin должна быть база <b>OLIMP_1</b> (импортируй db.sql)<br>
-5. Если в PhpMyAdmin вход с другим паролем — впиши его в config.php вместо ''</p>");
+if ($conn->connect_errno) die("<h3>Нет подключения к MySQL ({$conn->connect_error})</h3>
+<p>Открой в браузере <b>db_test.php</b> — он покажет точную причину.<br>
+Напр.: <a href='db_test.php'>http://olimp/db_test.php</a></p>");
 $conn->set_charset('utf8mb4');
 if (session_status() == PHP_SESSION_NONE) session_start();
 
