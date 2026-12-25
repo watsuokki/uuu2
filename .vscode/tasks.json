@@ -1,0 +1,59 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ОЛИМП: запустить сервер (php -S)",
+      "detail": "Встроенный сервер PHP на http://localhost:8000 — MySQL не обязателен",
+      "type": "shell",
+      "command": "php",
+      "args": ["-S", "localhost:8000", "index.php"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "php",
+        "pattern": [{ "regexp": "^$" }],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Development Server",
+          "endsPattern": "Development Server"
+        }
+      }
+    },
+    {
+      "label": "ОЛИМП: установить базу",
+      "detail": "Создать OLIMP_1 и заполнить демонстрационными данными",
+      "type": "shell",
+      "command": "php",
+      "args": ["bin/install.php"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ОЛИМП: пересоздать базу",
+      "detail": "Удалить таблицы и заполнить базу заново",
+      "type": "shell",
+      "command": "php",
+      "args": ["bin/install.php", "--reset"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ОЛИМП: собрать db/OLIMP_1.sql",
+      "detail": "Пересобрать SQL-скрипт из схемы и app/Seed.php",
+      "type": "shell",
+      "command": "php",
+      "args": ["bin/build-sql.php"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ОЛИМП: демо-сервер без PHP (php-wasm)",
+      "detail": "Нужен Node.js; работает на SQLite",
+      "type": "shell",
+      "command": "npm",
+      "args": ["--prefix", "tools/preview", "start"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

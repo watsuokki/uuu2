@@ -1,6 +1,7 @@
 /* О системе: ER-модель, структура базы, реализованные требования. */
 
 import { downloadSchema } from "../api.js";
+import { appUrl } from "../base.js";
 import { escapeHtml, icon, toast } from "../ui.js";
 
 const TABLES = [
@@ -193,7 +194,7 @@ export function render(root, ctx) {
       <span class="pill pill--plain">1 : N</span>
     </div>
     <div class="schema-figure">
-      <img src="/static/img/schema.svg" alt="ER-диаграмма: Категория, Гостиничный номер, Клиент, Договор"
+      <img src="${appUrl("static/img/schema.svg")}" alt="ER-диаграмма: Категория, Гостиничный номер, Клиент, Договор"
            width="1120" height="780">
     </div>
     <p class="schema-caption">Категория содержит номера, номер связан с договорами,

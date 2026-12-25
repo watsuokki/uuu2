@@ -1,5 +1,7 @@
 /* Тонкая обёртка над fetch + обработка истёкшей сессии. */
 
+import { appUrl } from "./base.js";
+
 export class ApiError extends Error {
   constructor(message, status = 0, fields = {}) {
     super(message);
@@ -55,7 +57,7 @@ async function request(method, url, body) {
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
   try {
-    response = await fetch(url, {
+    response = await fetch(appUrl(url), {
       method,
       credentials: "same-origin",
       headers,
@@ -98,7 +100,7 @@ async function downloadFile(url) {
   if (token) headers.Authorization = `Bearer ${token}`;
   let response;
   try {
-    response = await fetch(url, { headers, credentials: "same-origin" });
+    response = await fetch(appUrl(url), { headers, credentials: "same-origin" });
   } catch {
     throw new ApiError("Сервер недоступен. Проверьте подключение.");
   }

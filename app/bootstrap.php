@@ -10,6 +10,22 @@ if (!defined('OLIMP_ROOT')) {
     define('OLIMP_ROOT', dirname(__DIR__));
 }
 
+if (PHP_VERSION_ID < 80000) {
+    http_response_code(500);
+    header('Content-Type: text/html; charset=utf-8');
+    echo '<!doctype html><html lang="ru"><meta charset="utf-8"><title>Нужен PHP 8</title>'
+        . '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;'
+        . 'background:#f4efe4;color:#101e17;font:16px/1.6 "Segoe UI",Arial,sans-serif}'
+        . 'div{max-width:560px;padding:40px;border:1px solid #ded7c8;background:#fdfbf6}'
+        . 'h1{font:400 30px/1.2 Georgia,serif;margin:0 0 12px}p{color:#6e7469;margin:0 0 10px}'
+        . 'code{background:#efe7d6;padding:2px 6px}</style>'
+        . '<div><h1>Нужен PHP 8.0 или новее</h1>'
+        . '<p>Сейчас используется PHP ' . PHP_VERSION . '. В OpenServer откройте меню'
+        . ' в трее → «PHP» и выберите версию 8.0–8.3, затем перезапустите сервер.</p>'
+        . '<p>В XAMPP обновите PHP в <code>xampp\php</code> до версии 8.x.</p></div>';
+    exit;
+}
+
 $config = require OLIMP_ROOT . '/config.php';
 
 date_default_timezone_set($config['app']['timezone']);

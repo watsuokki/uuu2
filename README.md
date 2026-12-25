@@ -15,7 +15,19 @@
 
 ## Быстрый старт
 
-### Вариант 1. XAMPP (основной)
+### Вариант 1. OpenServer (Windows)
+
+1. Скопируйте проект в `OSPanel/domains/olimp` — получится отдельный домен.
+   Подойдёт и подпапка `OSPanel/domains/localhost/olimp`.
+2. В меню OpenServer в трее выберите **PHP 8.0–8.3**, включите **Apache**
+   и **MySQL**, затем «Перезапустить».
+3. Откройте <http://olimp/> (или <http://localhost/olimp/>).
+
+Подробная инструкция для OpenServer — выбор модулей, пароль MySQL,
+PHP из командной строки, режим Nginx, Xdebug и частые ошибки:
+[`docs/openserver.md`](docs/openserver.md).
+
+### Вариант 2. XAMPP
 
 1. Скопируйте папку проекта в `htdocs` (например, `C:\xampp\htdocs\olimp`).
 2. Запустите **Apache** и **MySQL** в панели XAMPP.
@@ -38,7 +50,7 @@ return ['db' => ['user' => 'root', 'password' => 'пароль']];
 Те же значения можно задать переменными окружения `OLIMP_DB_USER`,
 `OLIMP_DB_PASSWORD`, `OLIMP_DB_NAME`.
 
-### Вариант 2. Встроенный сервер PHP, без MySQL
+### Вариант 3. Встроенный сервер PHP, без MySQL
 
 ```bash
 php -S localhost:8000 index.php
@@ -55,6 +67,21 @@ php bin/install.php            # создать базу и демо-данны�
 php bin/install.php --reset    # пересоздать базу с нуля
 php bin/build-sql.php          # пересобрать db/OLIMP_1.sql
 ```
+
+### Visual Studio Code
+
+Проект открывается как обычная папка — без Composer и сборки.
+В репозитории уже лежит конфигурация `.vscode`:
+
+- рекомендованные расширения (PHP Intelephense, PHP Debug, EditorConfig,
+  Apache Conf, Prettier) — VS Code предложит установить их при открытии;
+- задачи (**Terminal → Run Task**): установка и сброс базы, запуск
+  `php -S`, сборка `db/OLIMP_1.sql`, демо-сервер на php-wasm;
+- конфигурация отладки Xdebug (порт 9003);
+- `.editorconfig` с отступами и кодировкой.
+
+Если `php` не добавлен в `PATH`, укажите полный путь к PHP OpenServer
+в `.vscode/tasks.json` — подробности в [`docs/openserver.md`](docs/openserver.md).
 
 ### Демонстрационный сервер без PHP (опционально)
 
@@ -185,7 +212,11 @@ olimp/
 │   ├── fonts/             Manrope и Cormorant Garamond (woff2, локально)
 │   └── img/schema.svg     ER-диаграмма
 ├── data/                  создаётся при запуске: SQLite-файл и сессии
-├── docs/design.md         дизайн-система
+├── docs/
+│   ├── design.md          дизайн-система
+│   └── openserver.md      настройка OpenServer и Visual Studio Code
+├── .vscode/               задачи, отладка и настройки редактора
+├── .editorconfig          отступы и кодировка
 └── tools/preview/         демонстрационный сервер на php-wasm (Node.js)
 ```
 
@@ -274,9 +305,11 @@ olimp/
 
 ## Примечания
 
-- Требуется PHP 8.1+ с расширениями `pdo_mysql` (или `pdo_sqlite`), `mbstring`,
+- Требуется PHP 8.0+ с расширениями `pdo_mysql` (или `pdo_sqlite`), `mbstring`,
   `zip` (для Excel), `session`. В XAMPP всё это включено по умолчанию.
 - Имя базы задаётся в `config.php` и переменной `OLIMP_DB_NAME`; по заданию
   используется `OLIMP_1` (`OLIMP_XX`, где `XX` — номер участника).
+- Приложение работает и в корне домена (`http://olimp/`), и в подпапке
+  (`http://localhost/olimp/`): базовый адрес вычисляется в `static/js/base.js`.
 - Демонстрационные данные привязаны к текущей дате: после сброса базы
   договоры и график выручки снова выглядят актуальными.

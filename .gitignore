@@ -3,6 +3,7 @@ data/*.db
 data/*.db-*
 data/*.sqlite
 data/sessions/
+data/tmp/
 data/*.log
 
 # Node.js — демонстрационный сервер в tools/preview

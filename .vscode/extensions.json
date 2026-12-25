@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "bmewburn.vscode-intelephense-client",
+    "xdebug.php-debug",
+    "editorconfig.editorconfig",
+    "mrmlnc.vscode-apache",
+    "esbenp.prettier-vscode"
+  ]
+}

@@ -88,7 +88,7 @@ final class Http
         if (!is_array($data)) {
             throw new ApiError(400, 'Некорректный JSON в запросе.');
         }
-        if (array_is_list($data) && $data !== []) {
+        if ($data !== [] && array_keys($data) === range(0, count($data) - 1)) {
             throw new ApiError(400, 'Ожидается JSON-объект.');
         }
 
@@ -104,7 +104,21 @@ final class Http
     {
         $uri = $_SERVER['REQUEST_URI'] ?? '/';
         $path = parse_url($uri, PHP_URL_PATH);
-        return is_string($path) && $path !== '' ? $path : '/';
+        $path = is_string($path) && $path !== '' ? $path : '/';
+
+        // Приложение может лежать в подпапке (http://localhost/olimp/):
+        // отрезаем префикс каталога, в котором находится index.php.
+        $script = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+        $base = rtrim(dirname($script), '/');
+        if ($base !== '' && $base !== '/' && $base !== '.'
+            && ($path === $base || str_starts_with($path, $base . '/'))) {
+            $path = substr($path, strlen($base));
+            if ($path === '' || $path === false) {
+                $path = '/';
+            }
+        }
+
+        return $path;
     }
 
     public static function query(string $key, ?string $default = null): ?string
@@ -123,9 +137,25 @@ final class Http
     {
         $key = 'HTTP_' . strtoupper(str_replace('-', '_', $name));
         $value = $_SERVER[$key] ?? null;
+
+        // Apache в режиме CGI/FPM иногда не передаёт Authorization в $_SERVER —
+        // забираем заголовок через getallheaders(), если он доступен.
+        if (($value === null || $value === '') && function_exists('getallheaders')) {
+            $headers = getallheaders();
+            if (is_array($headers)) {
+                foreach ($headers as $headerName => $headerValue) {
+                    if (strcasecmp((string) $headerName, $name) === 0 && is_string($headerValue)) {
+                        $value = $headerValue;
+                        break;
+                    }
+                }
+            }
+        }
+
         if ($value === null && strtoupper($name) === 'CONTENT_TYPE') {
             $value = $_SERVER['CONTENT_TYPE'] ?? null;
         }
+
         return is_string($value) && $value !== '' ? $value : null;
     }
 }

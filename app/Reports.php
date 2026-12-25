@@ -101,7 +101,14 @@ final class Reports
             'xl/worksheets/sheet1.xml' => $sheet,
         ];
 
-        $path = tempnam(sys_get_temp_dir(), 'olimp-xlsx-');
+        // Временный файл создаём внутри data/tmp: в OpenServer и XAMPP каталог
+        // проекта доступен всегда, а системный temp может быть закрыт open_basedir.
+        $tmpDir = OLIMP_ROOT . '/data/tmp';
+        if (!is_dir($tmpDir) && !@mkdir($tmpDir, 0775, true) && !is_dir($tmpDir)) {
+            $tmpDir = sys_get_temp_dir();
+        }
+
+        $path = @tempnam($tmpDir, 'xlsx-');
         if ($path === false) {
             throw new RuntimeException('Не удалось создать временный файл для Excel.');
         }
