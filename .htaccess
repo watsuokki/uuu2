@@ -1,0 +1,22 @@
+# ОЛИМП — конфигурация Apache (XAMPP / OpenServer)
+# Все запросы, кроме существующих файлов, передаются в index.php.
+
+DirectoryIndex index.php index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Служебные каталоги и конфигурация недоступны из браузера
+<FilesMatch "^(config\.php|config\.local\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

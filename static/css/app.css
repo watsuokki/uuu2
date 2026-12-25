@@ -460,23 +460,51 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: 46px 52px 44px;
   min-height: 100vh;
   color: var(--cream);
-  background-color: var(--ink);
+  background-color: #0b1712;
   background-image:
-    linear-gradient(180deg, rgba(9, 18, 13, 0.62) 0%, rgba(9, 18, 13, 0.3) 38%, rgba(9, 18, 13, 0.88) 100%),
-    linear-gradient(96deg, rgba(9, 18, 13, 0.7) 0%, rgba(9, 18, 13, 0.34) 54%, rgba(9, 18, 13, 0.06) 100%),
-    url("/static/img/lobby.jpg");
-  background-size: cover;
-  background-position: center 62%;
+    repeating-linear-gradient(90deg, transparent 0 79px, rgba(246, 240, 227, 0.035) 79px 80px),
+    radial-gradient(120% 90% at 78% 2%, rgba(198, 164, 108, 0.2) 0%, transparent 56%),
+    radial-gradient(110% 75% at 10% 102%, rgba(52, 82, 63, 0.55) 0%, transparent 64%),
+    linear-gradient(168deg, #091410 0%, #12241b 48%, #0a1410 100%);
   overflow: hidden;
+  isolation: isolate;
 }
+
+/* Геометрическая композиция «солнце над арками» — графика вместо фотографии. */
+.auth-ornament {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: -32%;
+  width: min(760px, 134%);
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 0;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.auth-visual::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  z-index: 0;
+  border: 1px solid rgba(198, 164, 108, 0.16);
+  pointer-events: none;
+}
+
 .auth-visual::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(9, 18, 13, 0.35));
+  z-index: 0;
+  background-image:
+    radial-gradient(115% 82% at 50% 0%, transparent 36%, rgba(6, 13, 10, 0.58) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 .auth-visual > * { position: relative; z-index: 1; }
+.auth-visual > .auth-ornament { position: absolute; z-index: 0; }
 
 .brand { display: flex; align-items: center; gap: 13px; }
 
@@ -497,7 +525,6 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-weight: 600;
   color: var(--gold-2);
   background: rgba(9, 18, 13, 0.25);
-  backdrop-filter: blur(4px);
 }
 
 .brand__name {
@@ -1562,6 +1589,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .about-hero { grid-template-columns: minmax(0, 1fr); }
   .auth { grid-template-columns: 1fr; }
   .auth-visual { min-height: 340px; padding: 32px 34px; }
+  .auth-visual::before { inset: 12px; }
   .auth-quote { margin: 40px 0 24px; }
   .auth-facts { display: none; }
   .auth-panel { padding: 40px 24px 56px; }

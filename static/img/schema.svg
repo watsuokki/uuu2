@@ -5,7 +5,6 @@
 
   .ent { fill: #fffdf8; stroke: #d8cfbc; stroke-width: 1; }
   .ent-title { font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 600; fill: #f6f0e3; }
-  .ent-sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 9px; letter-spacing: 2.2px; text-transform: uppercase; fill: rgba(246,240,227,.55); }
   .field { font-family: "Segoe UI", Arial, sans-serif; font-size: 12.5px; fill: #414a42; }
   .field-key { fill: #1c2b22; font-weight: 600; }
   .sep { stroke: #eae3d4; stroke-width: 1; }
@@ -36,7 +35,7 @@
 <rect class="ent" x="64" y="64" width="336" height="148" rx="14"/>
 <path class="head" d="M78 64 H386 A14 14 0 0 1 400 78 V110 H64 V78 A14 14 0 0 1 78 64 Z"/>
 <text class="ent-title" x="84" y="93">Категория</text>
-<text class="ent-sub" x="380" y="92" text-anchor="end">categories</text>
+
 </g>
 <text class="field field-key" x="84" y="132">ИД_категории</text>
 <rect class="badge-pk" x="356" y="119" width="24" height="16" rx="4"/>
@@ -49,7 +48,7 @@
 <rect class="ent" x="64" y="318" width="336" height="284" rx="14"/>
 <path class="head" d="M78 318 H386 A14 14 0 0 1 400 332 V364 H64 V332 A14 14 0 0 1 78 318 Z"/>
 <text class="ent-title" x="84" y="347">Гостиничный номер</text>
-<text class="ent-sub" x="380" y="346" text-anchor="end">rooms</text>
+
 </g>
 <text class="field field-key" x="84" y="386">НомерПомещения</text>
 <rect class="badge-pk" x="356" y="373" width="24" height="16" rx="4"/>
@@ -72,7 +71,7 @@
 <rect class="ent" x="704" y="64" width="352" height="250" rx="14"/>
 <path class="head" d="M718 64 H1042 A14 14 0 0 1 1056 78 V110 H704 V78 A14 14 0 0 1 718 64 Z"/>
 <text class="ent-title" x="724" y="93">Клиент</text>
-<text class="ent-sub" x="1036" y="92" text-anchor="end">clients</text>
+
 </g>
 <text class="field field-key" x="724" y="132">ИД_клиента</text>
 <rect class="badge-pk" x="1012" y="119" width="24" height="16" rx="4"/>
@@ -91,7 +90,7 @@
 <rect class="ent" x="704" y="404" width="352" height="284" rx="14"/>
 <path class="head" d="M718 404 H1042 A14 14 0 0 1 1056 418 V450 H704 V418 A14 14 0 0 1 718 404 Z"/>
 <text class="ent-title" x="724" y="433">Договор</text>
-<text class="ent-sub" x="1036" y="432" text-anchor="end">contracts</text>
+
 </g>
 <text class="field field-key" x="724" y="472">№договора</text>
 <rect class="badge-pk" x="1012" y="459" width="24" height="16" rx="4"/>

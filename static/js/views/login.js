@@ -12,6 +12,30 @@ export function render(root, { onSuccess, initialError = "" }) {
   root.innerHTML = `
   <div class="auth">
     <aside class="auth-visual">
+      <svg class="auth-ornament" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="olimp-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#efdcb4" stop-opacity="0.5"/>
+            <stop offset="62%" stop-color="#c6a46c" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#c6a46c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="320" cy="430" r="168" fill="url(#olimp-sun)"/>
+        <g fill="none" stroke="#c6a46c" stroke-width="1">
+          <circle cx="320" cy="430" r="60" stroke-opacity="0.5"/>
+          <circle cx="320" cy="430" r="96" stroke-opacity="0.38"/>
+          <circle cx="320" cy="430" r="136" stroke-opacity="0.27"/>
+          <circle cx="320" cy="430" r="180" stroke-opacity="0.2"/>
+          <circle cx="320" cy="430" r="228" stroke-opacity="0.14"/>
+          <circle cx="320" cy="430" r="280" stroke-opacity="0.09"/>
+        </g>
+        <g stroke="#f6f0e3" stroke-opacity="0.24" stroke-width="1">
+          <path d="M320 370V196"/>
+          <path d="M260 430H104"/>
+          <path d="M380 430H536"/>
+        </g>
+        <path d="M320 430l16-16-16-16-16 16z" fill="#c6a46c" fill-opacity="0.85"/>
+      </svg>
       <div class="brand">
         <span class="brand__mark">О</span>
         <span class="brand__text">
