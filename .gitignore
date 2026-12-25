@@ -1,0 +1,18 @@
+# База данных и сессии создаются при запуске
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/sessions/
+data/tmp/
+data/*.log
+
+# Node.js — демонстрационный сервер в tools/preview
+node_modules/
+npm-debug.log*
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Локальные настройки (пароль MySQL и т. п.)
+config.local.php
